@@ -1,19 +1,20 @@
-FROM python:3.11-slim
-ENV PYTHONDONTWRITEBYTECODE 1
-ENV PYTHONUNBUFFERED 1
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
 WORKDIR /App
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
-    gcc \   
+    gcc \
     && rm -rf /var/lib/apt/lists/*
 
-    COPY requirements.txt /App/
-    RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.txt /App/
+RUN pip install --no-cache-dir -r requirements.txt
 
-    COPY . /App/
+COPY . /App/
 
-    EXPOSE 8000
+EXPOSE 8000
 
-    CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]

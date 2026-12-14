@@ -62,6 +62,7 @@ class Usuario(AbstractUser):
     experiencia_fecha = models.DateField(null=True, blank=True, verbose_name='Fecha de Inicio de Experiencia')
     descripcion_experiencia = models.TextField(blank=True, null=True, verbose_name='Descripción de la Experiencia')
     entidad_salud = models.CharField(max_length=100, blank=True, null=True, verbose_name='Entidad de Salud')
+    saldo_favor = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal('0.00'), verbose_name='Saldo a Favor')
 
     REQUIRED_FIELDS = ['email', 'tipo_documento', 'numero_documento', 'telefono']
 
@@ -522,6 +523,18 @@ class Reserva(models.Model):
     monto_total = models.DecimalField(max_digits=12, decimal_places=2, verbose_name='Monto Total', editable=False)
     fecha_registro = models.DateTimeField(auto_now_add=True, verbose_name='Fecha de Registro')
     penalidad = models.DecimalField(max_digits=12, decimal_places=2, verbose_name='Penalidad', default=0, editable=False)
+    motivo_resolucion_cancelacion = models.TextField(blank=True, default='', verbose_name='Motivo administrativo de la resolución')
+    monto_reembolsable = models.DecimalField(max_digits=12, decimal_places=2, default=0, verbose_name='Monto reembolsable')
+    estado_reembolso = models.CharField(max_length=20, blank=True, default='pendiente', choices=[('pendiente', 'Pendiente'), ('nota_credito', 'Nota de crédito / saldo a favor'), ('pagado', 'Reembolsado / pagado')], verbose_name='Estado del reembolso')
+    banco_reembolso = models.CharField(max_length=100, blank=True, default='', verbose_name='Banco del reembolso')
+    referencia_reembolso = models.CharField(max_length=100, blank=True, default='', verbose_name='Referencia del reembolso')
+    fecha_reembolso = models.DateTimeField(blank=True, null=True, verbose_name='Fecha del reembolso')
+    cliente_documento = models.CharField(max_length=30, blank=True, null=True, verbose_name='Número de Documento')
+    cliente_email = models.EmailField(max_length=254, blank=True, null=True, verbose_name='Correo Electrónico del Cliente')
+    cliente_nombre = models.CharField(max_length=150, blank=True, null=True, verbose_name='Nombre Completo del Cliente')
+    cliente_telefono = models.CharField(max_length=20, blank=True, null=True, verbose_name='Teléfono de Contacto')
+    cliente_tipo_documento = models.CharField(max_length=20, choices=[('CC', 'Cédula de Ciudadanía'), ('CE', 'Cédula de Extranjería'), ('PASAPORTE', 'Pasaporte'), ('TI', 'Tarjeta de Identidad'), ('OTRO', 'Otro Documento')], default='CC', blank=True, null=True, verbose_name='Tipo de Documento')
+    es_presencial = models.BooleanField(default=False, help_text='Indica si la reserva fue creada de manera presencial para un cliente sin cuenta.', verbose_name='Es Reserva Presencial (Sin Cuenta)')
 
     class Meta:
         verbose_name = 'Reserva'

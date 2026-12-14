@@ -1,11 +1,14 @@
-
 services:
   web:
-    build: .
+    build:
+      context: .
+      dockerfile: dockerfile
     command: python manage.py runserver 0.0.0.0:8000
     volumes:
       - .:/App
     ports:
-    - "8000:8000"
+      - "8000:8000"
     environment:
-      - DEBUG=0
+      DEBUG: "0"
+      SECURE_SSL_REDIRECT: "0"
+      ALLOWED_HOSTS: "localhost,127.0.0.1,0.0.0.0,host.docker.internal"

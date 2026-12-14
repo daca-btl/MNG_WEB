@@ -185,15 +185,16 @@ SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 
 # Configuraciones que solo deben aplicarse en producción para no romper el desarrollo local
 if not DEBUG:
-    # Redirección obligatoria a HTTPS
-    SECURE_SSL_REDIRECT = True
-    
+    # Redirección obligatoria a HTTPS (puede desactivarse explícitamente en Docker local)
+    SECURE_SSL_REDIRECT = os.environ.get('SECURE_SSL_REDIRECT', 'False').lower() in ('true', '1', 't')
+
     # HTTP Strict Transport Security (HSTS)
     SECURE_HSTS_SECONDS = 31536000  # 1 año
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
-    
-    # Cookies de sesión y CSRF solo por HTTPS
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
+
+    # Cookies de sesión y CSRF: solo HTTPS si se activa la redirección segura
+    SECURE_COOKIES = SECURE_SSL_REDIRECT
+    SESSION_COOKIE_SECURE = SECURE_COOKIES
+    CSRF_COOKIE_SECURE = SECURE_COOKIES
 
