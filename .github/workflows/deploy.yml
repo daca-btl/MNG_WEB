@@ -24,6 +24,4 @@ jobs:
         pip install pytest pytest-django
 
     - name: Ejecutar pruebas con Pytest
-      run: |
-        cd Sena
-        pytest App/tests.py --ds=config.settings
+      run: pytest App/tests.py --ds=core.settings
